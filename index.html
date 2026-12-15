@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตารางงาน ห้องภาพมนต์รัก</title>
+<meta name="description" content="ดูวันว่างของห้องภาพมนต์รัก โทร 088-2591227, 053-711185">
+<meta property="og:title" content="ตารางงาน ห้องภาพมนต์รัก">
+<meta property="og:description" content="ดูวันว่างของร้าน แล้วทักหรือโทรจองได้เลย">
+<meta property="og:url" content="https://monrakdigital.github.io/">
+<meta property="og:image" content="https://monrakdigital.github.io/logo.png">
+<meta name="theme-color" content="#EFEEEB">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Prompt:wght@500;600&display=swap">
+<style>
+:root{
+  --bg:#EFEEEB;--card:#fff;--card2:#F3F2EF;--text:#161616;--soft:#3D3D3D;--muted:#5C5C5C;--past:#767676;
+  --free:#D7F0EC;--on-free:#0F5F58;--ask:#FDE7DC;--on-ask:#9A3412;--busy:#EFEEEB;--on-busy:#5C5C5C;
+  --accent:#C2410C;--sel:#1C1C1C;--on-sel:#fff;
+  --dot-free:#9AD9CF;--dot-ask:#F3A983;--dot-busy:#D2D0CA;--gap:clamp(14px,2vw,24px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 'IBM Plex Sans Thai',sans-serif;-webkit-text-size-adjust:100%}
+h1,h2{margin:0;font-family:Prompt,'IBM Plex Sans Thai',sans-serif;font-weight:600;line-height:1.4}
+p{margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.page{max-width:1216px;margin:auto;padding:clamp(14px,2.4vw,32px) clamp(14px,4vw,48px) 28px;display:flex;flex-direction:column;gap:var(--gap)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:block;width:clamp(136px,16vw,200px);height:auto}
+.pill{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 18px;border-radius:99px;background:var(--card);font-weight:600;white-space:nowrap}
+header .pill{min-height:48px}
+h1{font-size:clamp(24px,3.2vw,38px)}
+main{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--gap)}
+.cal{flex:999 1 560px;min-width:0;background:var(--card);border-radius:26px;padding:clamp(12px,2vw,24px);display:flex;flex-direction:column;gap:12px}
+@media(max-width:640px){.cal,.panel{flex-basis:100%!important}}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center}
+.nav h2{font-size:clamp(20px,2.2vw,26px)}
+.sub{font-size:14px;color:var(--muted);min-height:21px}
+.round{flex:none;width:48px;height:48px;border-radius:50%;background:var(--card2);display:grid;place-items:center;padding:0}
+.round:disabled{opacity:.35}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}
+.wd{text-align:center;font-size:13px;color:var(--muted)}
+.day{min-width:0;height:clamp(52px,6vw,78px);padding:0;border-radius:14px;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day b{font:500 clamp(16px,1.7vw,21px)/1.25 Prompt,sans-serif}
+.day span{font-size:clamp(11px,1.1vw,14px);line-height:1.35;white-space:nowrap}
+.day.free{background:var(--free);color:var(--on-free)}
+.day.ask{background:var(--ask);color:var(--on-ask)}
+.day.busy{background:var(--busy);color:var(--on-busy)}
+.day.past{color:var(--past)}
+.day.wait{background:var(--card2);color:var(--past)}
+.day.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.day[aria-pressed=true]{background:var(--sel);color:var(--on-sel);box-shadow:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:2px 4px 0;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:5px}
+.panel{flex:1 1 300px;min-width:0;background:var(--card);border-radius:26px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:16px;scroll-margin:14px}
+.panel.free{background:var(--free)}
+.panel.ask{background:var(--ask)}
+.panel h2{font-size:26px}
+.panel .date{font-size:15px;font-weight:500}
+.panel .text{color:var(--soft);margin-top:2px}
+.near{display:flex;flex-direction:column;gap:8px}
+.near h3{margin:0;font-size:14px;font-weight:600}
+.panel.none .near h3{font:600 22px/1.4 Prompt,sans-serif;margin-bottom:6px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips button{min-height:48px;border-radius:14px;background:var(--free);color:var(--on-free);font-size:15px;font-weight:600}
+.contact{display:flex;flex-direction:column;gap:8px}
+.line,.fb{color:#fff;font-size:18px}
+.line{background:#06C755}
+.fb{background:#0866FF}
+.retry{width:100%;background:var(--sel);color:var(--on-sel)}
+footer{font-size:14px;color:var(--muted);padding:0 4px;min-height:21px}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<img class="logo" src="logo.png" width="765" height="278" alt="ห้องภาพมนต์รัก 053-711185">
+<a class="pill" href="tel:0882591227"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.800a2 2 0 0 1-.5 2.100L8.100 9.900a16 16 0 0 0 6 6l1.300-1.300a2 2 0 0 1 2.100-.4c.9.3 1.800.6 2.800.7a2 2 0 0 1 1.700 2z"/></svg>โทร</a>
+</header>
+<h1>ตารางงาน</h1>
+<main>
+<section class="cal" aria-label="ปฏิทินวันว่าง">
+<div class="nav">
+<button class="round" id="prev" type="button" aria-label="เดือนก่อน"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<div aria-live="polite"><h2 id="month"></h2><div class="sub" id="sub"></div></div>
+<button class="round" id="next" type="button" aria-label="เดือนถัดไป"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+</div>
+<div class="grid" aria-hidden="true"><div class="wd">จ</div><div class="wd">อ</div><div class="wd">พ</div><div class="wd">พฤ</div><div class="wd">ศ</div><div class="wd">ส</div><div class="wd">อา</div></div>
+<div class="grid" id="days"></div>
+<div class="legend"><span><i style="background:var(--dot-free)"></i>ว่าง</span><span><i style="background:var(--dot-ask)"></i>สอบถามเพิ่มเติม</span><span><i style="background:var(--dot-busy)"></i>ไม่ว่าง</span></div>
+</section>
+<section class="panel none" id="panel" aria-live="polite" aria-label="วันที่เลือก">
+<div id="head"><div class="date" id="date"></div><h2 id="title"></h2><p class="text" id="text"></p></div>
+<button class="pill retry" id="retry" type="button">ลองใหม่</button>
+<div class="contact" id="contact">
+<!-- ลิงก์ LINE: ตอนนี้เปิดแอปเฉย ๆ ถ้ามี LINE ของร้าน เปลี่ยน href ตรงนี้ -->
+<a class="pill line" href="https://line.me/R/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.500a8.400 8.400 0 0 1-9 8.300 10 10 0 0 1-3.500-.6L3 21l1.700-4.600A8 8 0 0 1 3 11.500 8.600 8.600 0 0 1 12 3.200a8.600 8.600 0 0 1 9 8.300z"/></svg>ทัก LINE</a>
+<a class="pill fb" href="https://www.facebook.com/monrakdigital/" target="_blank" rel="noopener">Facebook</a>
+<a class="pill" href="tel:0882591227">088-2591227</a>
+<a class="pill" href="tel:053711185">053-711185</a>
+</div>
+<div class="near" id="near"><h3 id="nearTitle"></h3><div class="chips" id="chips"></div></div>
+</section>
+</main>
+<footer id="updated"></footer>
+</div>
+<script>
+// ใส่ลิงก์ Web app จาก Apps Script (ลงท้ายด้วย /exec) ระหว่างเครื่องหมายคำพูด
+const API_URL = 'https://script.google.com/macros/s/AKfycbwO5gTcLGLks802aL1LwTQM4MX5x9hHRQgHJrx2IoTi0PxjDGnKOBD1M3ZdH3ce2ajOjg/exec';
+
+const MF = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const DF = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const DS = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const LABEL = { free: 'ว่าง', ask: 'สอบถาม', busy: 'ไม่ว่าง' };
+const $ = (id) => document.getElementById(id);
+const at = (iso) => new Date(iso + 'T00:00:00Z');
+const add = (iso, n) => new Date(+at(iso) + n * 864e5).toISOString().slice(0, 10);
+const addMonth = (ym, n) => new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5) - 1 + n, 1)).toISOString().slice(0, 7);
+
+let data = null, state = 'loading', sel = '', free = [], loadedAt = 0, busy = new Set(), ask = new Set();
+let today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); // วันที่ในไทย
+let month = today.slice(0, 7);
+
+const status = (d) => busy.has(d) ? 'busy' : ask.has(d) ? 'ask' : 'free';
+
+function pick(d) {
+  sel = d; month = d.slice(0, 7); render();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('panel').scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+}
+function go(n) { month = addMonth(month, n); sel = ''; render(); }
+
+function render() {
+  const ready = state === 'ready';
+  $('month').textContent = MF[+month.slice(5) - 1] + ' ' + (+month.slice(0, 4) + 543);
+  $('sub').textContent = ready ? 'ว่าง ' + free.filter((d) => d.startsWith(month)).length + ' วัน' : state === 'loading' ? 'กำลังโหลด…' : '';
+  $('prev').disabled = !ready || month <= data.from.slice(0, 7);
+  $('next').disabled = !ready || month >= data.to.slice(0, 7);
+
+  const cells = [], first = month + '-01';
+  for (let d = first; d.startsWith(month); d = add(d, 1)) {
+    const past = d < today, st = ready ? status(d) : 'wait', label = past || !ready ? '' : LABEL[st];
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'day ' + (past ? 'past' : st) + (d === today ? ' today' : '');
+    b.disabled = past || !ready;
+    b.setAttribute('aria-pressed', d === sel);
+    b.setAttribute('aria-label', +d.slice(8) + ' ' + MF[+d.slice(5, 7) - 1] + ' ' + (past ? 'ผ่านไปแล้ว' : label));
+    b.innerHTML = '<b>' + +d.slice(8) + '</b>' + (label ? '<span>' + label + '</span>' : '');
+    b.dataset.d = d;
+    cells.push(b);
+  }
+  cells[0].style.gridColumnStart = (at(first).getUTCDay() + 6) % 7 + 1;
+  const had = document.activeElement && document.activeElement.dataset.d;
+  $('days').replaceChildren(...cells);
+  if (had) { const f = cells.find((c) => c.dataset.d === had); if (f) f.focus({ preventScroll: true }); }
+
+  const st = !ready ? state : sel ? status(sel) : 'none';
+  const P = {
+    loading: null, none: null,
+    error: ['', 'โหลดตารางไม่ได้', 'ลองใหม่อีกครั้ง หรือติดต่อร้านได้เลย'],
+    free: ['', 'ว่าง จองได้', 'ทักหรือโทรหาร้านเพื่อจองได้เลย'],
+    ask: ['', 'สอบถามเพิ่มเติม', 'อาจยังรับงานได้บางช่วง ทักถามร้านได้เลย'],
+    busy: ['', 'ไม่ว่าง', 'ร้านมีคิวแล้ว ลองเลือกวันอื่นได้']
+  }[st];
+  $('panel').className = 'panel ' + st;
+  $('panel').hidden = st === 'loading';
+  $('head').hidden = !P;
+  if (P) {
+    const x = sel && ready ? at(sel) : null;
+    $('date').textContent = x ? 'วัน' + DF[x.getUTCDay()] + 'ที่ ' + x.getUTCDate() + ' ' + MF[x.getUTCMonth()] + ' ' + (x.getUTCFullYear() + 543) : '';
+    $('title').textContent = P[1];
+    $('text').textContent = P[2];
+  }
+  $('retry').hidden = st !== 'error';
+  $('contact').hidden = !['free', 'ask', 'error'].includes(st);
+  let near = [];
+  if (st === 'none') near = free.slice(0, 4);
+  if (st === 'busy') near = [...free].sort((a, b) => Math.abs(at(a) - at(sel)) - Math.abs(at(b) - at(sel))).slice(0, 4).sort();
+  $('near').hidden = !near.length;
+  $('nearTitle').textContent = st === 'busy' ? 'วันว่างใกล้เคียง' : 'วันว่างที่ใกล้ที่สุด';
+  $('chips').replaceChildren(...near.map((d) => {
+    const b = document.createElement('button'), x = at(d);
+    b.type = 'button';
+    b.textContent = DS[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MS[x.getUTCMonth()];
+    b.onclick = () => pick(d);
+    return b;
+  }));
+  const u = ready && data.updated;
+  $('updated').textContent = u ? 'อัปเดตล่าสุด ' + +u.slice(8, 10) + ' ' + MS[+u.slice(5, 7) - 1] + ' ' + u.slice(11, 16) + ' น.' : '';
+}
+
+async function load() {
+  if (!data) { state = 'loading'; render(); }
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
+  try {
+    if (!API_URL) throw new Error('ยังไม่ได้ใส่ API_URL');
+    const r = await (await fetch(API_URL, { signal: stop.signal })).json();
+    if (!r.ok || !Array.isArray(r.busy) || !Array.isArray(r.ask) || !r.from || !r.to) throw new Error('ข้อมูลไม่ครบ');
+    data = r; today = r.today; busy = new Set(r.busy); ask = new Set(r.ask); free = [];
+    for (let d = add(today, 1); d <= r.to; d = add(d, 1)) if (status(d) === 'free') free.push(d);
+    if (month < r.from.slice(0, 7)) month = r.from.slice(0, 7);
+    if (sel && sel < today) sel = '';
+    state = 'ready'; loadedAt = Date.now();
+  } catch (e) {
+    // โหลดไม่ได้: ห้ามแสดงวันว่างที่เช็กไม่ได้
+    console.error(e);
+    data = null; sel = ''; state = 'error';
+  }
+  clearTimeout(timer);
+  render();
+}
+$('days').onclick = (e) => { const b = e.target.closest('.day'); if (b && !b.disabled) pick(b.dataset.d); };
+$('prev').onclick = () => go(-1);
+$('next').onclick = () => go(1);
+$('retry').onclick = load;
+// กลับมาที่หน้านี้หลังทิ้งไว้เกิน 5 นาที ให้ดึงใหม่
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state === 'ready' && Date.now() - loadedAt > 3e5) load(); });
+load();
+</script>
+</body>
+</html>
