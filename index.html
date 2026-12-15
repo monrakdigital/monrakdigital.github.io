@@ -77,6 +77,36 @@ main{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--gap)}
 .fb{background:#0866FF}
 .retry{width:100%;background:var(--sel);color:var(--on-sel)}
 footer{font-size:14px;color:var(--muted);padding:0 4px;min-height:21px}
+/* จอคอม: ขยายทุกอย่างตามขนาดจอ และให้ปฏิทินเต็มความสูง */
+@media(min-width:1000px){
+:root{--u:max(7.8px,min(100vw/128,100vh/80));--gap:calc(var(--u)*2.2)}
+.page{max-width:calc(var(--u)*150);min-height:100vh;padding:calc(var(--u)*2.4) calc(var(--u)*4) calc(var(--u)*2)}
+.page>*{flex:none}
+.page>main{flex:1 0 auto;flex-wrap:nowrap;align-items:stretch}
+.logo{width:calc(var(--u)*20)}
+h1{font-size:calc(var(--u)*3.6);line-height:1.2}
+.cal{flex:1 1 0;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2.2);gap:calc(var(--u)*1.2)}
+.panel{flex:0 0 calc(var(--u)*32);align-self:flex-start;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2.2);gap:calc(var(--u)*1.6)}
+.nav h2,.panel h2{font-size:calc(var(--u)*2.6)}
+.sub,.legend,footer{font-size:max(14px,calc(var(--u)*1.4));min-height:1.5em}
+.wd{font-size:max(13px,calc(var(--u)*1.35))}
+.round{width:calc(var(--u)*4.8);height:calc(var(--u)*4.8)}
+.round svg{width:calc(var(--u)*2);height:calc(var(--u)*2)}
+.grid{gap:calc(var(--u)*.8)}
+#days{flex:1 0 auto;grid-auto-rows:minmax(calc(var(--u)*5.6),1fr)}
+.day{height:auto;border-radius:calc(var(--u)*1.4)}
+.day b{font-size:calc(var(--u)*2.2)}
+.day span{font-size:max(13px,calc(var(--u)*1.4))}
+.legend i{width:1em;height:1em;border-radius:.35em}
+.pill,header .pill{min-height:calc(var(--u)*5.2);padding:0 calc(var(--u)*2);font-size:max(16px,calc(var(--u)*1.6))}
+.pill.line,.pill.fb{font-size:max(18px,calc(var(--u)*1.8))}
+.pill svg{width:1.15em;height:1.15em}
+.panel .date,.panel .text{font-size:max(15px,calc(var(--u)*1.55))}
+.near h3{font-size:max(14px,calc(var(--u)*1.45))}
+.panel.none .near h3{font-size:calc(var(--u)*2.2)}
+.chips{gap:calc(var(--u)*.8)}
+.chips button{min-height:calc(var(--u)*4.8);border-radius:calc(var(--u)*1.4);font-size:max(15px,calc(var(--u)*1.5))}
+}
 </style>
 </head>
 <body>
