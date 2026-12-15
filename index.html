@@ -79,10 +79,10 @@ main{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--gap)}
 footer{font-size:14px;color:var(--muted);padding:0 4px;min-height:21px}
 /* จอคอม: ขยายทุกอย่างตามขนาดจอ และให้ปฏิทินเต็มความสูง */
 @media(min-width:1000px){
-:root{--u:max(7.8px,min(100vw/128,100vh/80));--gap:calc(var(--u)*2.2)}
+:root{--u:max(7.2px,min(100vw/128,100vh/80));--gap:calc(var(--u)*2.2)}
 .page{max-width:calc(var(--u)*150);min-height:100vh;padding:calc(var(--u)*2.4) calc(var(--u)*4) calc(var(--u)*2)}
 .page>*{flex:none}
-.page>main{flex:1 0 auto;flex-wrap:nowrap;align-items:stretch}
+.page>main{flex:1 0 auto;flex-wrap:nowrap;align-items:stretch;max-height:82vw}
 .logo{width:calc(var(--u)*20)}
 h1{font-size:calc(var(--u)*3.6);line-height:1.2}
 .cal{flex:1 1 0;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2.2);gap:calc(var(--u)*1.2)}
@@ -93,7 +93,7 @@ h1{font-size:calc(var(--u)*3.6);line-height:1.2}
 .round{width:calc(var(--u)*4.8);height:calc(var(--u)*4.8)}
 .round svg{width:calc(var(--u)*2);height:calc(var(--u)*2)}
 .grid{gap:calc(var(--u)*.8)}
-#days{flex:1 0 auto;grid-auto-rows:minmax(calc(var(--u)*5.6),1fr)}
+#days{flex:1 0 auto;grid-auto-rows:minmax(calc(var(--u)*5.1),1fr)}
 .day{height:auto;border-radius:calc(var(--u)*1.4)}
 .day b{font-size:calc(var(--u)*2.2)}
 .day span{font-size:max(13px,calc(var(--u)*1.4))}
