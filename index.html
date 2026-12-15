@@ -18,9 +18,9 @@
 <style>
 :root{
   --bg:#EFEEEB;--card:#fff;--card2:#F3F2EF;--text:#161616;--soft:#3D3D3D;--muted:#5C5C5C;--past:#767676;
-  --free:#D7F0EC;--on-free:#0F5F58;--ask:#FDE7DC;--on-ask:#9A3412;--busy:#EFEEEB;--on-busy:#5C5C5C;
+  --free:#D7F0EC;--on-free:#0F5F58;--ask:#FDE7DC;--on-ask:#9A3412;--busy:#EFEEEB;--on-busy:#5C5C5C;--closed:#DDDBD5;--on-closed:#555;
   --accent:#C2410C;--sel:#1C1C1C;--on-sel:#fff;
-  --dot-free:#9AD9CF;--dot-ask:#F3A983;--dot-busy:#D2D0CA;--gap:clamp(14px,2vw,24px);
+  --dot-free:#9AD9CF;--dot-ask:#F3A983;--dot-busy:#D2D0CA;--dot-closed:#AFACA4;--gap:clamp(14px,2vw,24px);
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -53,12 +53,13 @@ main{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--gap)}
 .day.free{background:var(--free);color:var(--on-free)}
 .day.ask{background:var(--ask);color:var(--on-ask)}
 .day.busy{background:var(--busy);color:var(--on-busy)}
+.day.closed{background:var(--closed);color:var(--on-closed)}
 .day.past{color:var(--past)}
 .day.wait{background:var(--card2);color:var(--past)}
 .day.today{box-shadow:inset 0 0 0 2px var(--accent)}
 .day[aria-pressed=true]{background:var(--sel);color:var(--on-sel);box-shadow:none}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:2px 4px 0;font-size:14px;color:var(--muted)}
-.legend span{display:flex;align-items:center;gap:7px}
+.legend{display:flex;flex-wrap:wrap;gap:6px clamp(9px,2.9vw,18px);padding:2px 4px 0;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .legend i{width:14px;height:14px;border-radius:5px}
 .panel{flex:1 1 300px;min-width:0;background:var(--card);border-radius:26px;padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;gap:16px;scroll-margin:14px}
 .panel.free{background:var(--free)}
@@ -125,7 +126,7 @@ h1{font-size:calc(var(--u)*3.6);line-height:1.2}
 </div>
 <div class="grid" aria-hidden="true"><div class="wd">จ</div><div class="wd">อ</div><div class="wd">พ</div><div class="wd">พฤ</div><div class="wd">ศ</div><div class="wd">ส</div><div class="wd">อา</div></div>
 <div class="grid" id="days"></div>
-<div class="legend"><span><i style="background:var(--dot-free)"></i>ว่าง</span><span><i style="background:var(--dot-ask)"></i>สอบถามเพิ่มเติม</span><span><i style="background:var(--dot-busy)"></i>ไม่ว่าง</span></div>
+<div class="legend"><span><i style="background:var(--dot-free)"></i>ว่าง</span><span><i style="background:var(--dot-ask)"></i>สอบถามเพิ่มเติม</span><span><i style="background:var(--dot-busy)"></i>ไม่ว่าง</span><span><i style="background:var(--dot-closed)"></i>ร้านปิด</span></div>
 </section>
 <section class="panel none" id="panel" aria-live="polite" aria-label="วันที่เลือก">
 <div id="head"><div class="date" id="date"></div><h2 id="title"></h2><p class="text" id="text"></p></div>
@@ -150,7 +151,7 @@ const MF = ['มกราคม','กุมภาพันธ์','มีนา�
 const MS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
 const DF = ['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
 const DS = ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
-const LABEL = { free: 'ว่าง', ask: 'สอบถาม', busy: 'ไม่ว่าง' };
+const LABEL = { free: 'ว่าง', ask: 'สอบถาม', busy: 'ไม่ว่าง', closed: '' };
 const $ = (id) => document.getElementById(id);
 const at = (iso) => new Date(iso + 'T00:00:00Z');
 const add = (iso, n) => new Date(+at(iso) + n * 864e5).toISOString().slice(0, 10);
@@ -160,7 +161,8 @@ let data = null, state = 'loading', sel = '', free = [], loadedAt = 0, busy = ne
 let today = new Date(Date.now() + 7 * 36e5).toISOString().slice(0, 10); // วันที่ในไทย
 let month = today.slice(0, 7);
 
-const status = (d) => busy.has(d) ? 'busy' : ask.has(d) ? 'ask' : 'free';
+// ร้านปิดทุกวันอาทิตย์ ไม่ว่าในปฏิทินจะมีรายการหรือไม่
+const status = (d) => at(d).getUTCDay() === 0 ? 'closed' : busy.has(d) ? 'busy' : ask.has(d) ? 'ask' : 'free';
 
 function pick(d) {
   sel = d; month = d.slice(0, 7); render();
@@ -184,7 +186,7 @@ function render() {
     b.className = 'day ' + (past ? 'past' : st) + (d === today ? ' today' : '');
     b.disabled = past || !ready;
     b.setAttribute('aria-pressed', d === sel);
-    b.setAttribute('aria-label', +d.slice(8) + ' ' + MF[+d.slice(5, 7) - 1] + ' ' + (past ? 'ผ่านไปแล้ว' : label));
+    b.setAttribute('aria-label', +d.slice(8) + ' ' + MF[+d.slice(5, 7) - 1] + ' ' + (past ? 'ผ่านไปแล้ว' : st === 'closed' ? 'ร้านปิด' : label));
     b.innerHTML = '<b>' + +d.slice(8) + '</b>' + (label ? '<span>' + label + '</span>' : '');
     b.dataset.d = d;
     cells.push(b);
@@ -200,7 +202,8 @@ function render() {
     error: ['', 'โหลดตารางไม่ได้', 'ลองใหม่อีกครั้ง หรือติดต่อร้านได้เลย'],
     free: ['', 'ว่าง จองได้', 'ทักหรือโทรหาร้านเพื่อจองได้เลย'],
     ask: ['', 'สอบถามเพิ่มเติม', 'อาจยังรับงานได้บางช่วง ทักถามร้านได้เลย'],
-    busy: ['', 'ไม่ว่าง', 'ร้านมีคิวแล้ว ลองเลือกวันอื่นได้']
+    busy: ['', 'ไม่ว่าง', 'ร้านมีคิวแล้ว ลองเลือกวันอื่นได้'],
+    closed: ['', 'ร้านปิด', 'ร้านปิดทุกวันอาทิตย์ ลองเลือกวันอื่นได้']
   }[st];
   $('panel').className = 'panel ' + st;
   $('panel').hidden = st === 'loading';
@@ -215,9 +218,9 @@ function render() {
   $('contact').hidden = !['free', 'ask', 'error'].includes(st);
   let near = [];
   if (st === 'none') near = free.slice(0, 4);
-  if (st === 'busy') near = [...free].sort((a, b) => Math.abs(at(a) - at(sel)) - Math.abs(at(b) - at(sel))).slice(0, 4).sort();
+  if (st === 'busy' || st === 'closed') near = [...free].sort((a, b) => Math.abs(at(a) - at(sel)) - Math.abs(at(b) - at(sel))).slice(0, 4).sort();
   $('near').hidden = !near.length;
-  $('nearTitle').textContent = st === 'busy' ? 'วันว่างใกล้เคียง' : 'วันว่างที่ใกล้ที่สุด';
+  $('nearTitle').textContent = sel ? 'วันว่างใกล้เคียง' : 'วันว่างที่ใกล้ที่สุด';
   $('chips').replaceChildren(...near.map((d) => {
     const b = document.createElement('button'), x = at(d);
     b.type = 'button';
